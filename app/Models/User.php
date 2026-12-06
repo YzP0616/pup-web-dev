@@ -29,4 +29,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function status(){
+    return $this->belongsTo(Status::class)->withDefault(['name'=> 'no status']); 
+    }
+
 }

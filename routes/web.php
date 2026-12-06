@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\CreateController;
+use App\Http\Controllers\ComputeController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -7,78 +10,36 @@ Route::get('/', function () {
 });
 
 Route::get('/sample', function () {
-    return view('home'); 
-    
-    /*"<marquee>
-                <h1>Sample</h1>
-            </marquee>";*/
-            
-
+    return view('home');
 })->name('home');
 
-
-
-Route::get('/create', function(){
-    return view('user.create');
+Route::get('/assignment-1', function () {
+    return view('assignment-1');
 });
 
-Route::group(['prefix' => 'user'], function () { 
+Route::get('/create', [CreateController::class, 'index']);
 
-    Route::get('/{id}', function ($id) {
-        return "<!DOCTYPE html>
-        <html lang='en'>
-        <head>
-            <meta charset='UTF-8'>
-            <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-            <title>User Page</title>
-            <script src='https://cdn.tailwindcss.com'></script>
-        </head>
-        <body class='bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 min-h-screen flex items-center justify-center p-6'>
-            <div class='bg-white rounded-lg shadow-lg p-8 text-center'>
-            <h2 class='text-gray-700 text-lg font-semibold mb-3'>User Edit: " . $id . "</h2>   
-            <a href='" . route('userEdit', $id) . "' class='text-purple-700 font-bold text-xl hover:underline'>User Page</a>
-            </div>
-        </body>
-        </html>";
-    });
+Route::prefix('user')->group(function () {
 
-    Route::get('/modify/{id}', function ($id) {
+    Route::get('/{id}', [CreateController::class, 'user']);
 
-        //return view('user.edit', compact('id'));
-
-        return view('user.edit', ['studentid'=>$id]);
-        
-        /*"<!DOCTYPE html>
-        <html lang='en'>
-        <head>
-            <meta charset='UTF-8'>
-            <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-            <title>Edit User</title>
-            <script src='https://cdn.tailwindcss.com'></script>
-        </head>
-        <body class='bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 min-h-screen flex items-center justify-center p-6'>
-            <div class='bg-white rounded-lg shadow-lg p-8 text-center text-gray-800 font-bold text-xl'>
-                Edit User: " . $id . "
-            </div>
-        </body>
-        </html>";*/
-    })->name('userEdit');
+    Route::get('/modify/{id}', [CreateController::class, 'userEdit'])
+        ->name('userEdit');
 
 });
 
-/*Route::fallback(function () {
-    return view('errors.404');
-});*/
+Route::get('/dashboard', [CreateController::class, 'dashboard']);
 
+Route::get('/calculate', [ComputeController::class, 'index']);
 
-Route::get('dashboard', function(){
-    return view('user.dashboard');
+Route::post('/calculate', [ComputeController::class, 'compute'])
+    ->name('calculate.submit');
 
-});
+Route::get('/try', [UserController::class, 'addUsers']);
 
+Route::post('/users/add', [UserController::class, 'addUser'])->name('add');
+Route::get('/users/all', [UserController::class, 'getAllUsers'])->name('user.list');
+Route::get('/users', [UserController::class, 'index']);
 
-Route::fallback(Function() {
-    return redirect()->route('home');
-
-});
+Route::fallback([CreateController::class, 'fallback']);
 

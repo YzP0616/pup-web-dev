@@ -60,7 +60,7 @@
     </div>
    
     <div> 
-        <button type="button" class="btn btn-primary">Primary</button>        
+        <button type="button" class="btn btn-primary">Primary <i class="bi bi-check2-square"></i> </button>        
     </div>
 </div>
 
@@ -77,6 +77,8 @@
     </div>
   </div>
 </div>
+
+<i class="bi bi-emoji-dizzy-fill"></i>
 
 </body>
 </html>
